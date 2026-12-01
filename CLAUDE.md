@@ -10,7 +10,7 @@ those as the reference, and reuse his own sentences wherever possible.
 ### Voice
 
 - First person, conversational, like telling a friend what happened. Plain,
-  direct sentences.
+  direct sentences. Warm and friendly, never stiff.
 - Tell it in story order: the situation, why it bugged us, what I built, how
   it went.
 - "We/our house" for household decisions, "I" for the building and the tools.
@@ -19,10 +19,12 @@ those as the reference, and reuse his own sentences wherever possible.
 - Honest and self-deprecating about mistakes, never dramatic about them:
   "Lots of mistakes were made, lots of learnings." "I either purchased cheap
   forstner bits or I really needed a drill press."
+- Hedge plainly when he's not sure: "I'm assuming", "maybe", "IIRC".
+- An "…" now and then for comic timing is his style: "Well… deployed."
 - Small asides and exclamations are welcome: "Cry tears of joy", "Kind of a
   two-for-one hack, if you will", "Oh!", "Enjoy the pictures below!"
-- Everyday vocabulary stays: "laying around", "a bunch", "etc." Don't polish
-  it away.
+- Everyday vocabulary stays: "laying around", "a bunch", "etc.", "yah",
+  "y'all", "lol". Don't polish it away.
 
 ### Avoid
 
@@ -33,6 +35,9 @@ those as the reference, and reuse his own sentences wherever possible.
   sections.
 - Headings that try to be cute. Keep them plain: "The install", "The parts",
   "What's next?".
+- Corporate filler ("I hope this message finds you well"), over-apologizing,
+  and polished AI prose.
+- Emoji. One at most where it really fits, usually zero.
 
 ### Facts
 
