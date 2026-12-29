@@ -51,4 +51,6 @@ Coming up with a way to generate new tasks that keep the app feeling fresh.
 I also made some poor design choices. Users could opt out of giving me their
 LinkedIn URL, but those that did give it to me received the same first challenge
 as everyone else… which was to enhance your LinkedIn profile. Update your job
-experience, fill out your intro and bio, etc. Lots of learnings.
+experience, fill out your intro and bio, etc. That led me to add a recommended
+challenges section, so there are other challenges you can start anytime. Lots of
+learnings.
