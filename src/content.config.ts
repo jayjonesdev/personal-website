@@ -29,4 +29,46 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+// App pages at /work/<slug> — src/content/work/*.md. The matching home page
+// card in src/data/projects.ts links here through its `page` field.
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number(),
+    // Image paths are relative to src/assets/work/.
+    cover: z.string(),
+    coverAlt: z.string(),
+    links: z.array(z.object({ label: z.string(), href: z.string().url() })),
+    demo: z.discriminatedUnion('type', [
+      // A static build under public/, loaded into the page on click.
+      z.object({
+        type: z.literal('embed'),
+        heading: z.string(),
+        text: z.string(),
+        href: z.string(),
+        label: z.string(),
+      }),
+      // A live page somewhere else, with the gallery as a preview.
+      z.object({
+        type: z.literal('link'),
+        heading: z.string(),
+        text: z.string(),
+        href: z.string().url(),
+        label: z.string(),
+      }),
+      // Just the gallery.
+      z.object({
+        type: z.literal('gallery'),
+        heading: z.string(),
+        text: z.string(),
+      }),
+    ]),
+    gallery: z
+      .array(z.object({ src: z.string(), alt: z.string(), caption: z.string() }))
+      .default([]),
+  }),
+});
+
+export const collections = { notes, work };

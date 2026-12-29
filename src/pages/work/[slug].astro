@@ -1,0 +1,151 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EmbedDemo from '../../components/EmbedDemo.astro';
+import Slideshow from '../../components/Slideshow.astro';
+import { workImage } from '../../lib/workImages';
+
+export async function getStaticPaths() {
+  const apps = (await getCollection('work')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  return apps.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: apps[(i + 1) % apps.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, cover, links, demo, gallery } = entry.data;
+const slides = gallery.map((g) => ({ ...g, src: workImage(g.src) }));
+---
+
+<Base title={`${title} — Jerrell Jones`} description={description}>
+  <article class="wrap app">
+    <a class="back" href="/#work"><span aria-hidden="true">←</span> Work</a>
+
+    <header class="app-head">
+      <h1 class="app-h1">{title}</h1>
+      <p class="app-standfirst">{description}</p>
+      <ul class="app-links">
+        {
+          links.map((l) => (
+            <li>
+              <a class="link" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <div class="prose"><Content /></div>
+
+    <section class="app-demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">{demo.heading}</h2>
+      <p class="app-demo-text">{demo.text}</p>
+      {
+        demo.type === 'link' && (
+          <a class="app-cta" href={demo.href} target="_blank" rel="noopener noreferrer">
+            {demo.label} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      {
+        demo.type === 'embed' && (
+          <EmbedDemo title={title} href={demo.href} label={demo.label} poster={workImage(cover)} />
+        )
+      }
+      {slides.length > 0 && <Slideshow images={slides} label={`${title} screenshots`} />}
+    </section>
+
+    <footer class="app-foot">
+      <a class="back" href="/#work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back" href={`/work/${next.id}/`}>
+        {next.data.title} <span aria-hidden="true">→</span>
+      </a>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .app {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    padding-bottom: var(--rhythm);
+  }
+  .back {
+    display: inline-flex;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.03em;
+    color: var(--faded);
+    transition: color 0.2s ease;
+  }
+  .back:hover {
+    color: var(--signal);
+  }
+  .app-head {
+    max-width: var(--measure);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.2rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .app-h1 {
+    font-size: var(--step-4);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .app-standfirst {
+    margin-top: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .app-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin-top: 1.3rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .app-demo {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .app-demo h2 {
+    font-size: var(--step-2);
+  }
+  .app-demo-text {
+    max-width: var(--measure);
+    margin-block: 0.7rem 1.4rem;
+    color: var(--ink-soft);
+  }
+  .app-cta {
+    display: inline-block;
+    padding: 0.75rem 1.3rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    transition: background-color 0.2s ease;
+  }
+  .app-cta:hover {
+    background: var(--signal);
+  }
+  .app-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

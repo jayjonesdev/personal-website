@@ -12,6 +12,8 @@ export interface Project {
   status: ProjectStatus;
   /** Only set when there's a genuinely live URL to send people to. */
   href?: string;
+  /** Slug of the app's page in src/content/work/, if it has one. */
+  page?: string;
 }
 
 export const projects: Project[] = [
@@ -19,28 +21,31 @@ export const projects: Project[] = [
     tag: 'W·01',
     name: 'ProVinyl',
     blurb:
-      'A collection manager for physical music, built on your Discogs library. Grade condition, value your shelves, export appraisal PDFs, and publish a public collection page, with spin tracking and a Pro tier for exports and AI cover scanning.',
-    reach: ['iOS', 'Web'], // TODO: {platform: 'iOS', link: 'https://apps.apple.com/us/app/provinyl/id6441871680'}, {platform: 'Web', link: 'https://app.provinyl.io'}
+      'I was tired of how Discogs organized and displayed my records. So I built an app to log what I play, show off my setup, dig into the analytics and see what my friends have.',
+    reach: ['iOS', 'Web'],
     status: 'live',
     href: 'https://provinyl.io',
+    page: 'provinyl',
   },
   {
     tag: 'W·02',
     name: 'Dialed',
     blurb:
-      'A companion for coffee people. Store recipes, log brews, and track your beans and gear, with an optional membership that adds AI recipe generation, bag-scanning from a photo, and cloud backup.',
-    reach: ['iOS'],
-    status: 'in-development',
-    // dialed.app is registered but still a parked domain — no link until it's real.
+      'I wanted to stop storing my coffee tweaks in a notebook. Save your recipes, log your brews, keep track of your beans and gear, and share it all with your coffee friends.',
+    reach: ['Web', 'iOS in the works'],
+    status: 'live',
+    href: 'https://app.dialinyour.coffee',
+    page: 'dialed',
   },
   {
     tag: 'W·03',
     name: 'Sophun',
     blurb:
-      'Networking treated as a skill you practice, not a personality you’re born with. One actionable challenge each week, a Circle feature that allows you to manage your professional connections plus AI help drafting introductions, bios, and follow-ups.',
-    reach: ['iOS', 'Web'],
+      'Helps people learn how to network by giving them challenges that build off of each other, plus a Circle to keep track of the people you meet and AI tools for the messages.',
+    reach: ['iOS', 'Android', 'Web'],
     status: 'live',
     href: 'https://www.sophun.network',
+    page: 'sophun',
   },
   {
     tag: 'W·04',

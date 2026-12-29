@@ -1,17 +1,37 @@
 ---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import type { Project } from '../data/projects';
+import { workImage } from '../lib/workImages';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { tag, name, note, blurb, reach, status, href } = project;
+const { tag, name, note, blurb, reach, status, href, page } = project;
 
 const statusLabel = status === 'live' ? 'Live' : 'In development';
 const displayHost = href ? new URL(href).host.replace(/^www\./, '') : null;
+
+const entry = page ? await getEntry('work', page) : undefined;
+if (page && !entry) {
+  throw new Error(`Project "${name}" points to src/content/work/${page}.md, which doesn't exist.`);
+}
 ---
 
 <article class="card reveal">
+  {
+    entry && (
+      <a class="card-shot" href={`/work/${page}/`} tabindex="-1" aria-hidden="true">
+        <Image
+          src={workImage(entry.data.cover)}
+          alt=""
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 44rem) 88vw, 32rem"
+        />
+      </a>
+    )
+  }
   <div class="card-top">
     <span class="tag">{tag}</span>
     <span class:list={['status', `status--${status}`]}>
@@ -21,7 +41,7 @@ const displayHost = href ? new URL(href).host.replace(/^www\./, '') : null;
   </div>
 
   <h3 class="card-name">
-    {name}
+    {page ? <a class="link" href={`/work/${page}/`}>{name}</a> : name}
     {note && <span class="card-note">/ {note}</span>}
   </h3>
 
@@ -39,6 +59,14 @@ const displayHost = href ? new URL(href).host.replace(/^www\./, '') : null;
   <p class="card-blurb">{blurb}</p>
 
   <div class="card-foot">
+    {
+      page && (
+        <a class="card-link link" href={`/work/${page}/`} aria-label={`Story and demo for ${name}`}>
+          Story + demo
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      )
+    }
     {
       href ? (
         <a class="card-link link" href={href} target="_blank" rel="noopener noreferrer">
@@ -134,7 +162,24 @@ const displayHost = href ? new URL(href).host.replace(/^www\./, '') : null;
     line-height: 1.55;
   }
 
+  .card-shot {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .card-shot :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
   .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
     margin-top: auto;
     padding-top: 0.4rem;
   }

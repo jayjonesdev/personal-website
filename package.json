@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "og": "node scripts/generate-og.mjs",
+    "demo:dialed": "./scripts/build-dialed-demo.sh",
     "astro": "astro"
   },
   "dependencies": {

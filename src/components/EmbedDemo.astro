@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  href: string;
+  label: string;
+  poster: ImageMetadata;
+}
+const { title, href, label, poster } = Astro.props;
+---
+
+{/* Loads on click, so the page stays light and scrolls normally until someone
+    wants the demo. Without JavaScript the button just opens it. */}
+<div class="demo" data-src={href} data-title={`${title} demo`}>
+  <div class="demo-stage">
+    <Image
+      src={poster}
+      alt=""
+      widths={[640, 1100, 1650]}
+      sizes="(max-width: 72rem) 90vw, 62rem"
+    />
+    <a class="demo-start" href={href}>{label}</a>
+  </div>
+  <p class="demo-foot">
+    <a class="link" href={href} target="_blank" rel="noopener">
+      Open the demo in its own tab <span aria-hidden="true">↗</span>
+    </a>
+  </p>
+</div>
+
+<style>
+  .demo-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: min(46rem, 82vh);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .demo-stage :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    opacity: 0.45;
+  }
+  .demo-stage :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .demo-start {
+    position: relative;
+    padding: 0.85rem 1.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    transition: background-color 0.2s ease;
+  }
+  .demo-start:hover {
+    background: var(--signal);
+  }
+  .demo-foot {
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.demo').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('.demo-stage');
+    const start = root.querySelector<HTMLAnchorElement>('.demo-start');
+    start?.addEventListener('click', (e) => {
+      if (!stage || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = root.dataset.src ?? '';
+      frame.title = root.dataset.title ?? 'Demo';
+      stage.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>

@@ -26,6 +26,7 @@ GitHub Pages, or any static host.
 | Path | What it holds |
 | --- | --- |
 | `src/data/projects.ts` | The four featured projects (name, blurb, reach, status, link) |
+| `src/content/work/` | App pages at `/work/<slug>`: writeup, links, demo, screenshots |
 | `src/data/passions.ts` | The five passions + the hero "Currently" strip |
 | `src/components/` | `Nav`, `Masthead`, `About`, `Passions`, `Projects`, `ProjectCard`, `Contact`, `Footer`, `NoteList`, `Slideshow`, `Checklist` |
 | `src/data/checklists.ts` | Field-card checklists a post can attach (see below) |
@@ -44,6 +45,21 @@ GitHub Pages, or any static host.
 - **Copy** — the About, hero, and section text lives in the matching component.
 - **Colors & type** — all tokens are CSS custom properties at the top of
   `src/styles/global.css` (light `:root`, dark `:root[data-theme='dark']`).
+
+## App pages
+
+Each app with its own page has a Markdown file in `src/content/work/`, and its
+card in `src/data/projects.ts` points to it with `page: '<filename>'`.
+Screenshots live in `src/assets/work/`.
+
+The clickable Dialed demo is a static copy of the `dialed-web` app, running on
+sample data with network requests blocked. It doesn't update on its own. To
+refresh it from `origin/master` of the repo next door, then commit the result:
+
+```bash
+git -C ../dialed-web fetch
+npm run demo:dialed
+```
 
 ## Writing a Field Note (blog)
 
