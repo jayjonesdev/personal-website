@@ -5,8 +5,8 @@ cover: sophun/cover.jpg
 coverAlt: Three Sophun screens side by side, showing the networking tools, the weekly challenge and the network map
 order: 3
 links:
-  - label: sophun.network
-    href: https://www.sophun.network
+  - label: app.sophun.network
+    href: https://app.sophun.network
   - label: App Store
     href: https://apps.apple.com/us/app/sophun-networking-coach/id6758967906
   - label: Google Play
@@ -48,7 +48,7 @@ follow-ups and bios, and a Circle to keep track of the people you meet.
 
 Coming up with a way to generate new tasks that keep the app feeling fresh.
 
-We also made some poor design choices. Users could opt out of giving us their
-LinkedIn URL, but those that did give it to us received the same first challenge
+I also made some poor design choices. Users could opt out of giving me their
+LinkedIn URL, but those that did give it to me received the same first challenge
 as everyone else… which was to enhance your LinkedIn profile. Update your job
 experience, fill out your intro and bio, etc. Lots of learnings.

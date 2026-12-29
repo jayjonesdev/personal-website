@@ -44,7 +44,7 @@ export const projects: Project[] = [
       'Helps people learn how to network by giving them challenges that build off of each other, plus a Circle to keep track of the people you meet and AI tools for the messages.',
     reach: ['iOS', 'Android', 'Web'],
     status: 'live',
-    href: 'https://www.sophun.network',
+    href: 'https://app.sophun.network',
     page: 'sophun',
   },
   {
